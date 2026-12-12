@@ -1,0 +1,22 @@
+GitHub's website does not have a built-in button to download a single folder as a ZIP—the native download option always grabs the entire repository. Since you want to stay in your browser without installing Git or a desktop app, use a browser-based folder downloader.
+
+### Method 1: Use `download-directory.github.io` (Fastest, No Install)
+
+1. **Open the Folder on GitHub:** In your browser.
+Go to the repository on GitHub and click into the specific folder you want.
+*Verification:* Your browser address bar shows a URL containing `/tree/` followed by your branch and folder path (for example, `[https://github.com/owner/repo/tree/main/src/config](https://github.com/owner/repo/tree/main/src/config)`).
+
+
+2. **Copy the Folder URL:** From address bar.
+Select and copy the full URL from your browser's address bar.
+*Verification:* Pasting into a blank text box displays the exact `/tree/...` link for that folder.
+
+
+3. **Download via Download Directory:** download-directory.github.io.
+Open `[https://download-directory.github.io/](https://download-directory.github.io/)` in a new tab, paste the folder URL into the input box, and press **Enter**.
+*Verification:* Your browser starts downloading a `.zip` file containing only that folder's contents.
+
+
+### Method 2: GitHub's Browser Editor (`.dev` Shortcut)
+
+For smaller folders when you don't want to use an external tool, open the repo in GitHub's web-based editor (`[https://github.dev/owner/repo](https://github.dev/owner/repo)`—just replace `.com` with `.dev` in the URL). In the left **Explorer** sidebar, right-click the target folder and choose **Download** (note that support and behavior can vary by browser and folder size).
