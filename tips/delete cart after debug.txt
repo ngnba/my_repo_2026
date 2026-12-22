@@ -1,4 +1,5 @@
 Giỏ hàng đang lưu trong localStorage của trình duyệt. Vì vậy, 3 sản phẩm bạn từng thêm khi debug vẫn còn sau khi tải lại trang; code chỉ bắt đầu từ giỏ trống khi trình duyệt chưa có dữ liệu MiniShop.
+Sau đó số lượng sẽ về 0. Khi thêm sản phẩm lại, giỏ vẫn được giữ qua các lần tải trang và chuyển trang — đó là hành vi hiện tại của MiniShop.
 
 Để xóa giỏ hiện tại, mở DevTools → Console và chạy:
 localStorage.removeItem('minishop-cart');
