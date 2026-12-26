@@ -1,0 +1,138 @@
+npm : File C:\Program Files\nodejs\npm.ps1 cannot be loaded because
+
+running scripts is disabled on this system. For more information, see
+
+about_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=135170.
+
+At line:1 char:1
+
++ npm --version
+
++ ~~~
+
++ CategoryInfo : SecurityError: (:) [], PSSecurityException
+
++ FullyQualifiedErrorId : UnauthorizedAccess
+
+PowerShell is blocking npm.ps1 because your current execution policy does not allow running local/unsigned scripts.
+
+Quick Fix (Current PowerShell Session Only)
+Run this in your current PowerShell window, then try npm --version again:
+
+PowerShell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+npm --version
+Scope Process only affects the active terminal window and resets as soon as you close it.
+
+Persistent Fix (Your Current User Account)
+If you want to allow locally signed or created scripts for your user profile without changing system-wide policy:
+
+PowerShell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+RemoteSigned lets local scripts run while still requiring scripts downloaded from the internet to be signed by a trusted publisher.
+
+Avoid Unrestricted or LocalMachine changes unless you specifically need them, as they weaken script protection across the machine.
+
+Alternative Workarounds (Without Changing Execution Policy)
+Use Command Prompt (cmd.exe): cmd runs npm.cmd rather than npm.ps1 and does not use PowerShell execution policies.
+
+Call npm.cmd directly in PowerShell:
+
+PowerShell
+npm.cmd --version
+Want to know how to check or reset your current execution policy?
+
+Yes
+PS D:\zwebpj\minishop> npm --version
+
+11.19.0 is this correct?
+
+Yes, 11.19.0 is a real, valid version of npm—it was released in late July 2026.   
+mise-versions.jdx.dev
+
+Is It "Correct" for Your Project (D:\zwebpj\minishop)?
+npm --version reports the version of npm installed on your machine, not a specific version tied only to minishop. Whether 11.19.0 is what you want depends on your setup:
+
+It works fine for most projects: npm v11 is a standard release line (and aligns closely with modern Node.js LTS/Current branches). If your dependencies install and your scripts run without issues, you don't need to change it.
+
+Check if your project specifies a version: Look inside package.json for a "packageManager" or "engines" field (for example, "npm": ">=12" or "npm@12.x"), or check if your team/hosting environment pins a specific version.
+
+Newer versions exist: Later releases in the 11.x line (such as 11.21.3) and 12.x releases (such as 12.2.3) were published after 11.19.0.   
+NPM
+
+Useful Commands to Check or Update
+PowerShell
+node --version
+npm outdated
+If you ever want to update npm globally to the latest version:
+
+PowerShell
+npm install -g npm@latest
+ok, so the error was like one time or all time and i have to fix it everytime?
+
+It depends on how you fixed it—not on npm itself. The error comes from Windows PowerShell's execution policy, which applies every time a new PowerShell window starts unless you change a persistent scope.
+
+How Each Option Behaves
+If you used -Scope Process (session-only): It only lasts for that single PowerShell window. Closing the window or opening a new terminal in VS Code / Windows Terminal brings the error back.
+
+If you used -Scope CurrentUser (persistent): You only set it once for your user account, and it stays active across new PowerShell sessions. (A Windows update or group policy rarely changes it, though it's possible.)
+
+If you used npm.cmd or cmd.exe: Those bypass PowerShell's script policy altogether, so you don't hit npm.ps1 script blocking there.
+
+How to Tell Which One You Did
+Run this in PowerShell:
+
+PowerShell
+Get-ExecutionPolicy -List
+Look at the CurrentUser and Process rows:
+
+If CurrentUser shows RemoteSigned (or Bypass/Unrestricted), you won't have to keep fixing it every time.
+
+If CurrentUser is Undefined or Restricted, it's only bypassed while the current session/command runs.
+
+Want me to explain what each row in Get-ExecutionPolicy -List means?
+
+Yes
+how do i fix this error permanently?
+
+To permanently fix the npm.ps1 execution policy error for your Windows user account, open PowerShell and run:
+
+PowerShell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+Confirm with Y (or A for "Yes to All") if PowerShell prompts you.
+
+Why This Is the Best Permanent Fix
+-Scope CurrentUser: Persists across PowerShell restarts, new terminal tabs, and VS Code terminals for your user profile—without needing Administrator privileges.
+
+RemoteSigned: Allows local scripts (such as npm.ps1 and local project scripts) to run, while still requiring scripts downloaded from the internet to be signed by a trusted publisher.
+
+Verify It Worked
+Run both commands in the same or a new PowerShell window:
+
+PowerShell
+Get-ExecutionPolicy -CurrentUser
+npm --version
+Get-ExecutionPolicy -CurrentUser should return RemoteSigned, and npm --version should run cleanly without the PSSecurityException error.
+
+(Note: If you are on a work or school PC managed by IT Group Policy, a policy at MachinePolicy or UserPolicy can override CurrentUser. If the error still happens after setting RemoteSigned, run Get-ExecutionPolicy -List—if MachinePolicy or UserPolicy is set to AllSigned or Restricted, your IT administrator controls that policy, and using npm.cmd or cmd.exe is the cleanest workaround.)
+
+Want to know how to undo this change later if needed?
+
+Yes
+ok. what if later i uninstalled npm?
+
+Uninstalling npm (or Node.js) does not undo your PowerShell execution policy setting.
+
+What Happens If You Uninstall and Reinstall npm or Node.js
+Your execution policy stays set: PowerShell stores execution policies in the Windows Registry (CurrentUser / LocalMachine), separate from C:\Program Files\nodejs or npm. Uninstalling Node/npm leaves RemoteSigned intact.
+
+When you reinstall later: Once you reinstall Node.js / npm, npm --version will work right away in PowerShell without hitting the PSSecurityException again (assuming no Group Policy overrides it).
+
+If npm is currently uninstalled: Running npm --version will instead give a "command not found" / unrecognized command error—not a script execution policy error.
+
+What Could Still Reset or Block It Later
+Switching to a different Windows user account: CurrentUser only applies to the user profile where you ran Set-ExecutionPolicy.
+
+Fresh Windows install / reset: Reinstalling Windows resets user registry settings unless restored from backup.
+
+Work/school IT Group Policy: An administrator policy (MachinePolicy or UserPolicy) can enforce stricter rules and override CurrentUser.
