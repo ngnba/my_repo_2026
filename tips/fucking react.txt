@@ -2,6 +2,7 @@
 in terminal (Ctrl `): type these lines (don't copy paste from here). different words for different project
 cd <subfolder-name or app-name or project's name>
 npm start
+
 =ok. it's done: a window of edge opens. but then i cannot type on the same terminal
 That is normal: `npm start` (or `npm run dev`) starts a live **development server** that stays running in the foreground to watch your files and serve the app to Edge, so it holds that terminal session busy until you stop it.
 
@@ -9,12 +10,81 @@ That is normal: `npm start` (or `npm run dev`) starts a live **development serve
 Keep that first terminal tab open as long as you want to view your React app in Edge. Saving changes in VS Code will automatically refresh or update the page.
 *Verification:* Your app stays reachable in Edge, and new log lines appear when you save edits or encounter compile messages.
 
-
 2. **Open a Second Terminal for Other Commands:** VS Code Terminal Panel.
 Click the **+** (**Split Terminal** or **New Terminal**) button in the VS Code terminal toolbar so you can run Git, `npm install`, or other commands while the server keeps running.
 *Verification:* A second terminal tab or split pane opens and shows a fresh prompt where you can type commands immediately.
 
-
 3. **Stop the Server Only When Finished:** Terminal 1 (Running Server).
 Click inside the terminal running `npm start` or `npm run dev` and press `Ctrl+C` (if prompted `Terminate batch job (Y/N)?`, press `Y` and `Enter`).
 *Verification:* The server stops, Edge no longer loads `localhost`, and your prompt returns in that terminal.
+
+=
+To set up **npm workspaces** in `D:\zwebpj\reactjsproject` and add `second_app` without running `create-react-app` or downloading duplicate packages, create a root `package.json` at `reactjsproject`, add a minimal `package.json` and starter files for `second_app`, and run `npm install` once from the root so `second_app` links to the shared packages.
+
+1. **Create the Root Workspace package.json:** D:\zwebpj\reactjsproject\package.json.
+In `D:\zwebpj\reactjsproject`, create a `package.json` file that defines `first_app` and `second_app` as workspaces:
+
+```json
+{
+  "name": "reactjsproject",
+  "private": true,
+  "workspaces": [
+    "first_app",
+    "second_app"
+  ]
+}
+
+```
+
+*Verification:* `D:\zwebpj\reactjsproject\package.json` exists and lists both `"first_app"` and `"second_app"` under `"workspaces"`.
+
+
+2. **Create Minimal Files for second_app (No CRA Download):** D:\zwebpj\reactjsproject\second_app.
+Inside `D:\zwebpj\reactjsproject\second_app`, create a `package.json` matching the `react` and `react-dom` versions in `first_app\package.json` (or copy `first_app\package.json` and change `"name"` to `"second_app"`):
+
+```json
+{
+  "name": "second_app",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-scripts": "5.0.1"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build"
+  }
+}
+
+```
+
+Then create a `public\index.html` with a `<div id="root"></div>` and a `src\index.js` that renders a simple component (you can copy `public\index.html` and `src\index.js` from `first_app` and edit the text).
+*Verification:* `second_app` has `package.json`, `public\index.html`, and `src\index.js`, and does **not** have its own `node_modules` folder.
+
+
+3. **:** PS D:\zwebpj\reactjsproject.
+" title="Link the Workspace From the Root Folder">
+In VS Code's terminal, make sure you are at `D:\zwebpj\reactjsproject` (run `cd D:\zwebpj\reactjsproject` if needed), then run:
+
+```powershell
+npm install
+
+```
+
+`npm` will wire `second_app` into the workspace and reuse already-cached packages instead of scaffolding a fresh Create React App template.
+*Verification:* The command finishes cleanly and `second_app` appears linked under `D:\zwebpj\reactjsproject\node_modules`.
+
+
+4. **:** PS D:\zwebpj\reactjsproject.
+" title="Start second_app Through the Workspace">
+From `D:\zwebpj\reactjsproject`, run:
+
+```powershell
+npm start -w second_app
+
+```
+
+*(Or `cd second_app` and run `npm start`.)*
+*Verification:* The dev server starts for `second_app` and opens or serves your new exercise in Edge.
