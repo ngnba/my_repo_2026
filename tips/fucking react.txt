@@ -18,7 +18,7 @@ Click the **+** (**Split Terminal** or **New Terminal**) button in the VS Code t
 Click inside the terminal running `npm start` or `npm run dev` and press `Ctrl+C` (if prompted `Terminate batch job (Y/N)?`, press `Y` and `Enter`).
 *Verification:* The server stops, Edge no longer loads `localhost`, and your prompt returns in that terminal.
 
-=
+===second_app
 To set up **npm workspaces** in `D:\zwebpj\reactjsproject` and add `second_app` without running `create-react-app` or downloading duplicate packages, create a root `package.json` at `reactjsproject`, add a minimal `package.json` and starter files for `second_app`, and run `npm install` once from the root so `second_app` links to the shared packages.
 
 1. **Create the Root Workspace package.json:** D:\zwebpj\reactjsproject\package.json.
@@ -88,3 +88,51 @@ npm start -w second_app
 
 *(Or `cd second_app` and run `npm start`.)*
 *Verification:* The dev server starts for `second_app` and opens or serves your new exercise in Edge.
+
+===third_app or more
+Great—since your npm workspace is already set up at `D:\zwebpj\reactjsproject`, adding `third_app` follows the exact same pattern: register `"third_app"` in the root `package.json`, add `third_app`'s own `package.json` and starter files, and run `npm install` from the root so it reuses the existing workspace packages.
+
+1. **Add third_app to Root Workspaces:** D:\zwebpj\reactjsproject\package.json.
+Open `D:\zwebpj\reactjsproject\package.json` and add `"third_app"` to the `"workspaces"` array:
+
+```json
+{
+  "name": "reactjsproject",
+  "private": true,
+  "workspaces": [
+    "first_app",
+    "second_app",
+    "third_app"
+  ]
+}
+
+```
+
+*Verification:* `package.json` at the root lists `"first_app"`, `"second_app"`, and `"third_app"` with valid JSON commas.
+
+
+2. **Create third_app Folder and Starter Files:** D:\zwebpj\reactjsproject\third_app.
+Create the `third_app` folder inside `D:\zwebpj\reactjsproject`, copy `package.json`, `public\index.html`, and `src\index.js` from `second_app` (or `first_app`), and change `"name"` in `third_app\package.json` to `"third_app"`. Update the text or component inside `third_app\src\index.js` so you can tell it apart in Edge.
+*Verification:* `D:\zwebpj\reactjsproject\third_app` contains `package.json`, `public\index.html`, and `src\index.js` (and no separate `node_modules` folder).
+
+
+3. **Link third_app Into the Workspace:** PS D:\zwebpj\reactjsproject.
+In VS Code's terminal, make sure you are at `D:\zwebpj\reactjsproject` and run:
+
+```powershell
+npm install
+
+```
+
+*Verification:* The command finishes without errors and wires `third_app` into the root workspace.
+
+
+4. **Start third_app in Edge:** PS D:\zwebpj\reactjsproject.
+Stop any running app with `Ctrl+C` (or open a second terminal tab), then run:
+
+```powershell
+npm start -w third_app
+
+```
+
+*Verification:* The dev server starts for `third_app` and Edge shows your new `third_app` output.
