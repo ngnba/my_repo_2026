@@ -1,0 +1,20 @@
+=here is the situation: open vscode, open a react project. how can i open debug or run to check it in edge browser?
+in terminal (Ctrl `): type these lines (don't copy paste from here). different words for different project
+cd <subfolder-name or app-name or project's name>
+npm start
+=ok. it's done: a window of edge opens. but then i cannot type on the same terminal
+That is normal: `npm start` (or `npm run dev`) starts a live **development server** that stays running in the foreground to watch your files and serve the app to Edge, so it holds that terminal session busy until you stop it.
+
+1. **Leave the Server Running While Editing:** Terminal 1 (Running Server).
+Keep that first terminal tab open as long as you want to view your React app in Edge. Saving changes in VS Code will automatically refresh or update the page.
+*Verification:* Your app stays reachable in Edge, and new log lines appear when you save edits or encounter compile messages.
+
+
+2. **Open a Second Terminal for Other Commands:** VS Code Terminal Panel.
+Click the **+** (**Split Terminal** or **New Terminal**) button in the VS Code terminal toolbar so you can run Git, `npm install`, or other commands while the server keeps running.
+*Verification:* A second terminal tab or split pane opens and shows a fresh prompt where you can type commands immediately.
+
+
+3. **Stop the Server Only When Finished:** Terminal 1 (Running Server).
+Click inside the terminal running `npm start` or `npm run dev` and press `Ctrl+C` (if prompted `Terminate batch job (Y/N)?`, press `Y` and `Enter`).
+*Verification:* The server stops, Edge no longer loads `localhost`, and your prompt returns in that terminal.
