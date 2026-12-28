@@ -24,7 +24,7 @@ To set up **npm workspaces** in `D:\zwebpj\reactjsproject` and add `second_app` 
 1. **Create the Root Workspace package.json:** D:\zwebpj\reactjsproject\package.json.
 In `D:\zwebpj\reactjsproject`, create a `package.json` file that defines `first_app` and `second_app` as workspaces:
 
-```json
+```json code:
 {
   "name": "reactjsproject",
   "private": true,
@@ -42,7 +42,7 @@ In `D:\zwebpj\reactjsproject`, create a `package.json` file that defines `first_
 2. **Create Minimal Files for second_app (No CRA Download):** D:\zwebpj\reactjsproject\second_app.
 Inside `D:\zwebpj\reactjsproject\second_app`, create a `package.json` matching the `react` and `react-dom` versions in `first_app\package.json` (or copy `first_app\package.json` and change `"name"` to `"second_app"`):
 
-```json
+```json code:
 {
   "name": "second_app",
   "version": "0.1.0",
